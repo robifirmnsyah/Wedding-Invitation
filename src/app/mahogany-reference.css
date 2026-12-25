@@ -911,6 +911,11 @@
   .m-social-link:hover .m-btn-redirect {
     transform: none !important;
   }
+  .m-stardust span,
+  .m-butterfly,
+  .m-copy-toast {
+    animation: none !important;
+  }
 }
 
 .m-bank {
@@ -1494,4 +1499,281 @@
 }
 .m-social-link svg {
   flex-shrink: 0;
+}
+
+/* ─── Reference polish: envelope tassel, inline player, stardust, gift & copy toast ─── */
+.m-envelope-tassel {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -6px) scale(0.85);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  transition:
+    opacity 0.6s 0.75s ease,
+    transform 0.8s 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.m-opening .m-envelope-tassel,
+.m-open .m-envelope-tassel {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Inline aesthetic music player above Bismillah */
+.m-player {
+  max-width: 340px;
+  margin: 0 auto 38px;
+  padding: 15px 18px 14px;
+  background: rgba(24, 9, 14, 0.56);
+  border: 1px solid rgba(213, 183, 134, 0.28);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  position: relative;
+  z-index: 2;
+}
+.m-player-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--m-ivory);
+  margin: 0 0 10px !important;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-player-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #d5b786 var(--progress, 0%),
+    rgba(245, 234, 214, 0.22) var(--progress, 0%)
+  );
+  cursor: pointer;
+  display: block;
+  margin-bottom: 14px;
+}
+.m-player-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f5ead6;
+  border: 1.5px solid #d5b786;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.m-player-progress::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f5ead6;
+  border: 1.5px solid #d5b786;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.m-player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.m-player-deco {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(225, 205, 185, 0.5);
+}
+.m-player-skip {
+  background: none;
+  border: 0;
+  color: #e1cdb9;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.m-player-skip:hover {
+  color: #fff4e2;
+  transform: scale(1.08);
+}
+.m-player-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d5b786;
+  background: #f5ead6;
+  color: #3b1620;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+}
+.m-player-toggle:hover {
+  background: #fff8eb;
+  transform: scale(1.05);
+}
+.m-player-toggle:active {
+  transform: scale(0.95);
+}
+.m-player-note {
+  margin: 11px 0 0 !important;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 11px !important;
+  font-style: italic;
+  color: rgba(225, 205, 185, 0.82);
+  text-align: center;
+}
+
+/* Golden stardust & delicate butterfly accents */
+.m-stardust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.m-stardust span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d1 0%, #d5b786 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(244, 223, 186, 0.65);
+  animation: m-twinkle 4s ease-in-out infinite;
+}
+.m-stardust span:nth-child(1) { top: 14%; left: 12%; animation-delay: 0s; animation-duration: 3.4s; }
+.m-stardust span:nth-child(2) { top: 22%; right: 14%; width: 5px; height: 5px; animation-delay: 0.9s; animation-duration: 4.3s; }
+.m-stardust span:nth-child(3) { top: 48%; left: 8%; animation-delay: 1.7s; animation-duration: 3.9s; }
+.m-stardust span:nth-child(4) { top: 56%; right: 10%; width: 3px; height: 3px; animation-delay: 2.3s; animation-duration: 4.8s; }
+.m-stardust span:nth-child(5) { bottom: 22%; left: 20%; width: 3px; height: 3px; animation-delay: 0.4s; animation-duration: 3.6s; }
+.m-stardust span:nth-child(6) { bottom: 16%; right: 18%; width: 5px; height: 5px; animation-delay: 1.3s; animation-duration: 4.6s; }
+@keyframes m-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+.m-butterfly {
+  position: absolute;
+  color: rgba(245, 234, 214, 0.72);
+  pointer-events: none;
+  z-index: 1;
+  animation: m-butterfly-float 5.2s ease-in-out infinite;
+}
+.m-butterfly-date {
+  right: 26px;
+  top: 76px;
+  transform: rotate(12deg);
+}
+.m-butterfly-story {
+  right: 28px;
+  top: 64px;
+  transform: rotate(-10deg);
+}
+@keyframes m-butterfly-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+/* Akad & Resepsi quick time summary inside Save the Date */
+.m-date-schedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 340px;
+  margin: 16px auto 0;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(213, 183, 134, 0.35);
+  position: relative;
+  z-index: 1;
+}
+.m-date-schedule > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 10px;
+}
+.m-date-schedule > div:first-child {
+  border-right: 1px solid rgba(213, 183, 134, 0.3);
+}
+.m-date-schedule span {
+  font-family: var(--font-accent), cursive;
+  font-size: 21px;
+  color: var(--m-gold);
+  line-height: 1.15;
+}
+.m-date-schedule strong {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--m-ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wedding gift box ornament & elevated copy toast */
+.m-gift-icon {
+  display: flex;
+  justify-content: center;
+  color: var(--m-gold);
+  margin: -8px auto 14px;
+}
+.m-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.m-copy-wrap .m-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.m-copy-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #2f5b3f;
+  color: #f5f2e8;
+  border: 1px solid rgba(213, 183, 134, 0.45);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  animation: m-toast-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes m-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

@@ -308,3 +308,207 @@ export function InstagramIcon() {
     </svg>
   );
 }
+
+export function GiftBoxIcon() {
+  return (
+    <svg
+      viewBox="0 0 48 44"
+      width={44}
+      height={40}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="8"
+        y="19"
+        width="32"
+        height="20"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="6"
+        y="13"
+        width="36"
+        height="6"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path d="M24 13V39" stroke="currentColor" strokeWidth="1.2" />
+      <path
+        d="M24 13C24 9.5 20.5 5 16 5C13.6 5 12 6.8 12.6 9.1C13.2 11.4 17.5 13 24 13Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.14"
+      />
+      <path
+        d="M24 13C24 9.5 27.5 5 32 5C34.4 5 36 6.8 35.4 9.1C34.8 11.4 30.5 13 24 13Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.14"
+      />
+      <circle cx="24" cy="13" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ButterflyAccent({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 36 30"
+      width={28}
+      height={24}
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M18 14C15.5 7.5 7.5 3 4.2 6.2C1.2 9.2 4.8 16 14 16.5C15.7 16.6 17 15.8 18 14Z"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path
+        d="M18 14C20.5 7.5 28.5 3 31.8 6.2C34.8 9.2 31.2 16 22 16.5C20.3 16.6 19 15.8 18 14Z"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path
+        d="M17.4 16.5C12.2 17.5 8.5 22 10.6 24.8C12.7 27.6 17.2 24.2 18 17.6"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        fill="currentColor"
+        fillOpacity="0.1"
+      />
+      <path
+        d="M18.6 16.5C23.8 17.5 27.5 22 25.4 24.8C23.3 27.6 18.8 24.2 18 17.6"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        fill="currentColor"
+        fillOpacity="0.1"
+      />
+      <path
+        d="M18 11V20.5M18 11C17 8.5 15.8 7.5 15 7M18 11C19 8.5 20.2 7.5 21 7"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function EnvelopeTasselIcon() {
+  return (
+    <svg
+      viewBox="0 0 36 72"
+      width={28}
+      height={56}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="18" cy="11" r="7" fill="#5e1b29" stroke="#d5b786" strokeWidth="1.1" />
+      <circle cx="18" cy="11" r="3" fill="#3b1019" stroke="#d5b786" strokeWidth="0.9" strokeOpacity="0.7" />
+      <rect x="13" y="19" width="10" height="4.5" rx="2" fill="#d5b786" />
+      <path
+        d="M13 23.5H23L27.5 64C24.5 66.2 21.5 67 18 67C14.5 67 11.5 66.2 8.5 64L13 23.5Z"
+        fill="#4d1421"
+      />
+      <path
+        d="M15 24.5L13 65M18 24.5V66.5M21 24.5L23 65"
+        stroke="#7b2b3a"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeOpacity="0.75"
+      />
+    </svg>
+  );
+}
+
+export function PlayIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={16} height={16} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M6 4.2L16.2 10L6 15.8V4.2Z" />
+    </svg>
+  );
+}
+
+export function PauseIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={16} height={16} fill="currentColor" aria-hidden="true" focusable="false">
+      <rect x="5" y="4" width="3.5" height="12" rx="1" />
+      <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+    </svg>
+  );
+}
+
+export function SkipBackIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={15} height={15} fill="currentColor" aria-hidden="true" focusable="false">
+      <rect x="4" y="4.5" width="2" height="11" rx="0.8" />
+      <path d="M15.5 4.8L7.5 10L15.5 15.2V4.8Z" />
+    </svg>
+  );
+}
+
+export function SkipForwardIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={15} height={15} fill="currentColor" aria-hidden="true" focusable="false">
+      <rect x="14" y="4.5" width="2" height="11" rx="0.8" />
+      <path d="M4.5 4.8L12.5 10L4.5 15.2V4.8Z" />
+    </svg>
+  );
+}
+
+export function ShuffleIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={14} height={14} fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M3 6H6.2L13.2 14H17M17 14L14.5 11.5M17 14L14.5 16.5M3 14H6.2L8.4 11.5M11.6 8.5L13.2 6H17M17 6L14.5 3.5M17 6L14.5 8.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function RepeatIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width={14} height={14} fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M14.5 3.5L17 6L14.5 8.5M3.5 9.5V8.5C3.5 7.1 4.6 6 6 6H17M5.5 16.5L3 14L5.5 11.5M16.5 10.5V11.5C16.5 12.9 15.4 14 14 14H3"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width={13} height={13} fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M3.2 8.4L6.4 11.6L12.8 4.8"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

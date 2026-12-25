@@ -1,17 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent, ReactNode, RefObject } from "react";
+import type { CSSProperties, FormEvent, ReactNode } from "react";
 import Image from "next/image";
 import {
   AkadRingsIcon,
+  ButterflyAccent,
   CalendarPlusIcon,
+  CheckIcon,
   ClosingFleuron,
+  EnvelopeTasselIcon,
   ExternalRedirectIcon,
   FiligreeDivider,
+  GiftBoxIcon,
   InstagramIcon,
   MapPinIcon,
+  PauseIcon,
+  PlayIcon,
+  RepeatIcon,
   ResepsiFloralIcon,
+  ShuffleIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
   StoryNodeIcon,
 } from "@/components/decorative/MahoganyOrnaments";
 import { useCountdown } from "@/hooks/useCountdown";
@@ -101,6 +111,18 @@ function Countdown() {
     </div>
   );
 }
+function Stardust() {
+  return (
+    <div className="m-stardust" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+}
 function CopyButton({
   value,
   label = "Salin nomor rekening",
@@ -109,25 +131,46 @@ function CopyButton({
   label?: string;
 }) {
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
   async function copy() {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
       await navigator.clipboard.writeText(value);
-      setMessage("Berhasil disalin");
+      setCopied(true);
+      setMessage("Berhasil disalin!");
+      timerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        setMessage("");
+      }, 2400);
     } catch {
+      setCopied(false);
       setMessage(
         "Tidak dapat menyalin. Silakan salin teks di atas secara manual.",
       );
     }
   }
   return (
-    <>
+    <div className="m-copy-wrap">
       <button className="m-button m-button-small" onClick={copy}>
-        {label}
+        {copied && <CheckIcon />}
+        <span>{copied ? "Tersalin" : label}</span>
       </button>
-      <span className="m-copy-status" role="status">
-        {message}
-      </span>
-    </>
+      {copied ? (
+        <span className="m-copy-toast" role="status">
+          <CheckIcon /> {message}
+        </span>
+      ) : (
+        <span className="m-copy-status" role="status">
+          {message}
+        </span>
+      )}
+    </div>
   );
 }
 function Wishes({ name, code }: { name: string; code: string | null }) {
@@ -292,56 +335,76 @@ function Wishes({ name, code }: { name: string; code: string | null }) {
     </Section>
   );
 }
-function Music({
-  opened,
-  audioRef,
+function MusicPlayer({
+  playing,
+  currentTime,
+  duration,
+  onToggle,
+  onSeekBy,
+  onSeekTo,
+  error,
 }: {
-  opened: boolean;
-  audioRef: RefObject<HTMLAudioElement | null>;
+  playing: boolean;
+  currentTime: number;
+  duration: number;
+  onToggle: () => void;
+  onSeekBy: (delta: number) => void;
+  onSeekTo: (time: number) => void;
+  error: string;
 }) {
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState("");
   if (!config.music) return null;
-  async function toggle() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      try {
-        await audio.play();
-        setError("");
-      } catch {
-        setError("Musik belum dapat diputar.");
-      }
-    } else audio.pause();
-  }
+  const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   return (
-    <>
-      <audio
-        ref={audioRef}
-        src={config.music}
-        loop
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => {
-          setPlaying(false);
-          setError("Musik belum dapat diputar.");
-        }}
+    <div className="m-player" role="region" aria-label="Pemutar musik undangan">
+      <p className="m-player-title">{config.musicTitle || "Our Song"}</p>
+      <input
+        type="range"
+        className="m-player-progress"
+        min={0}
+        max={duration > 0 ? duration : 100}
+        step={0.1}
+        value={duration > 0 ? Math.min(currentTime, duration) : 0}
+        onChange={(event) => onSeekTo(Number(event.target.value))}
+        style={{ "--progress": `${pct}%` } as CSSProperties}
+        aria-label="Posisi lagu"
       />
-      {opened && (
-        <div className="m-music">
-          <button
-            className={playing ? "is-playing" : undefined}
-            onClick={toggle}
-            aria-label={playing ? "Jeda musik" : "Putar musik"}
-            aria-pressed={playing}
-          >
-            {playing ? "Ⅱ" : "♫"}
-          </button>
-          {error && <span role="status">{error}</span>}
-        </div>
-      )}
-    </>
+      <div className="m-player-controls">
+        <span className="m-player-deco" aria-hidden="true">
+          <ShuffleIcon />
+        </span>
+        <button
+          type="button"
+          className="m-player-skip"
+          onClick={() => onSeekBy(-10)}
+          aria-label="Mundur 10 detik"
+        >
+          <SkipBackIcon />
+        </button>
+        <button
+          type="button"
+          className="m-player-toggle"
+          onClick={onToggle}
+          aria-label={playing ? "Jeda musik" : "Putar musik"}
+          aria-pressed={playing}
+        >
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </button>
+        <button
+          type="button"
+          className="m-player-skip"
+          onClick={() => onSeekBy(10)}
+          aria-label="Maju 10 detik"
+        >
+          <SkipForwardIcon />
+        </button>
+        <span className="m-player-deco" aria-hidden="true">
+          <RepeatIcon />
+        </span>
+      </div>
+      <p className="m-player-note">
+        {error || "Click on the player to listen to our song"}
+      </p>
+    </div>
   );
 }
 export function InvitationShell() {
@@ -350,6 +413,10 @@ export function InvitationShell() {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
   const lightbox = useRef<HTMLDialogElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [musicError, setMusicError] = useState("");
   const contentRef = useRef<HTMLDivElement>(null);
   const opened = phase === "open";
   const stageRef = useRef<HTMLElement>(null);
@@ -357,6 +424,35 @@ export function InvitationShell() {
   const [activeSection, setActiveSection] = useState<
     "mempelai" | "acara" | "galeri" | "ucapan"
   >("mempelai");
+
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setMusicError("");
+      } catch {
+        setMusicError("Musik belum dapat diputar.");
+      }
+    } else {
+      audio.pause();
+    }
+  }
+  function seekBy(delta: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const cap = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const next = Math.max(0, cap ? Math.min(cap, audio.currentTime + delta) : 0);
+    audio.currentTime = next;
+    setCurrentTime(next);
+  }
+  function seekTo(time: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = time;
+    setCurrentTime(time);
+  }
 
   useLenis(opened);
   useInvitationMotion(opened, contentRef);
@@ -502,6 +598,9 @@ export function InvitationShell() {
               <Floral side="left" />
             </div>
             <div className="m-envelope-pocket" aria-hidden="true" />
+            <div className="m-envelope-tassel" aria-hidden="true">
+              <EnvelopeTasselIcon />
+            </div>
             <div className="m-envelope-fold" aria-hidden="true" />
             <button
               className="m-wax"
@@ -546,6 +645,15 @@ export function InvitationShell() {
               label="TWO HEARTS, ONE JOURNEY"
               title="Mempelai"
             >
+              <MusicPlayer
+                playing={playing}
+                currentTime={currentTime}
+                duration={duration}
+                onToggle={toggleMusic}
+                onSeekBy={seekBy}
+                onSeekTo={seekTo}
+                error={musicError}
+              />
               <p className="m-bismillah" lang="ar" dir="rtl">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </p>
@@ -644,6 +752,8 @@ export function InvitationShell() {
               label="THE BEGINNING OF FOREVER"
               title="Save the Date"
             >
+              <Stardust />
+              <ButterflyAccent className="m-butterfly m-butterfly-date" />
               <div className="m-date-display">
                 <span className="m-date-day">SELASA</span>
                 <div className="m-date-row">
@@ -651,6 +761,23 @@ export function InvitationShell() {
                   <strong className="m-date-num">05</strong>
                   <span className="m-date-year">2027</span>
                 </div>
+              </div>
+              <div
+                className="m-date-schedule"
+                aria-label="Ringkasan jadwal acara"
+              >
+                {config.event.akad && (
+                  <div>
+                    <span>Akad Nikah</span>
+                    <strong>{config.event.akad.time}</strong>
+                  </div>
+                )}
+                {config.event.resepsi && (
+                  <div>
+                    <span>Resepsi</span>
+                    <strong>{config.event.resepsi.time}</strong>
+                  </div>
+                )}
               </div>
               <Countdown />
               <a
@@ -703,6 +830,9 @@ export function InvitationShell() {
               </div>
             </Section>
             <Section id="hadiah" label="A TOKEN OF LOVE" title="Wedding Gift">
+              <div className="m-gift-icon" aria-hidden="true">
+                <GiftBoxIcon />
+              </div>
               <p>{config.gift.note}</p>
               <div className="m-bank-list">
                 {config.gift.banks.map((bank) => (
@@ -728,6 +858,8 @@ export function InvitationShell() {
               label="EVERY MOMENT LED US HERE"
               title="Our Love Story"
             >
+              <Stardust />
+              <ButterflyAccent className="m-butterfly m-butterfly-story" />
               <div
                 className="m-keepsakes"
                 aria-label="Kenangan Saufynna dan Pipin"
@@ -791,11 +923,6 @@ export function InvitationShell() {
                       sizes="(min-width: 1024px) 260px, 50vw"
                       quality={85}
                     />
-                    {photo.caption && (
-                      <span className="m-gallery-caption">
-                        {photo.caption}
-                      </span>
-                    )}
                   </button>
                 ))}
               </div>
@@ -857,7 +984,41 @@ export function InvitationShell() {
           </div>
         )}
       </main>
-      <Music opened={opened} audioRef={audioRef} />
+      {config.music && (
+        <>
+          <audio
+            ref={audioRef}
+            src={config.music}
+            loop
+            preload="metadata"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onTimeUpdate={(event) =>
+              setCurrentTime(event.currentTarget.currentTime)
+            }
+            onLoadedMetadata={(event) =>
+              setDuration(event.currentTarget.duration || 0)
+            }
+            onError={() => {
+              setPlaying(false);
+              setMusicError("Musik belum dapat diputar.");
+            }}
+          />
+          {opened && (
+            <div className="m-music">
+              <button
+                className={playing ? "is-playing" : undefined}
+                onClick={toggleMusic}
+                aria-label={playing ? "Jeda musik" : "Putar musik"}
+                aria-pressed={playing}
+              >
+                {playing ? "Ⅱ" : "♫"}
+              </button>
+              {musicError && <span role="status">{musicError}</span>}
+            </div>
+          )}
+        </>
+      )}
       <dialog
         ref={lightbox}
         className="m-lightbox"
