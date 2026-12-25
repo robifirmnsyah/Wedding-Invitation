@@ -5,6 +5,8 @@ import type { FormEvent, ReactNode, RefObject } from "react";
 import Image from "next/image";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useGuestInfo } from "@/hooks/useGuestName";
+import { useInvitationMotion } from "@/hooks/useInvitationMotion";
+import { useLenis } from "@/hooks/useLenis";
 import config from "@/lib/config";
 import type { Wish } from "@/lib/types";
 
@@ -240,7 +242,7 @@ function Wishes({ name, code }: { name: string; code: string | null }) {
             </button>
             <p role="status">{status}</p>
           </form>
-          <div className="m-wishes">
+          <div className="m-wishes" data-lenis-prevent>
             {wishes.length ? (
               wishes.map((wish) => (
                 <article key={wish.id}>
@@ -296,6 +298,7 @@ function Music({
       {opened && (
         <div className="m-music">
           <button
+            className={playing ? "is-playing" : undefined}
             onClick={toggle}
             aria-label={playing ? "Jeda musik" : "Putar musik"}
             aria-pressed={playing}
@@ -318,6 +321,13 @@ export function InvitationShell() {
   const opened = phase === "open";
   const stageRef = useRef<HTMLElement>(null);
   const [showNav, setShowNav] = useState(false);
+  const [activeSection, setActiveSection] = useState<
+    "mempelai" | "acara" | "galeri" | "ucapan"
+  >("mempelai");
+
+  useLenis(opened);
+  useInvitationMotion(opened, contentRef);
+
   useEffect(() => {
     if (!opened || !stageRef.current) return;
     const observer = new IntersectionObserver(
@@ -327,6 +337,42 @@ export function InvitationShell() {
     observer.observe(stageRef.current);
     return () => observer.disconnect();
   }, [opened]);
+  useEffect(() => {
+    if (!opened) return;
+    const ids = ["mempelai", "acara", "galeri", "ucapan"] as const;
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target.id) {
+          setActiveSection(
+            visible.target.id as "mempelai" | "acara" | "galeri" | "ucapan",
+          );
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [opened]);
+  useEffect(() => {
+    if (selectedPhoto === null) return;
+    const total = config.gallery.length;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        setSelectedPhoto((prev) =>
+          prev === null ? null : (prev + total - 1) % total,
+        );
+      } else if (event.key === "ArrowRight") {
+        setSelectedPhoto((prev) => (prev === null ? null : (prev + 1) % total));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedPhoto]);
   useEffect(() => {
     document.body.classList.toggle("locked", !opened);
     return () => document.body.classList.remove("locked");
@@ -732,14 +778,30 @@ export function InvitationShell() {
               )}
               <p className="m-footer">MADE WITH LOVE · S & P</p>
             </section>
-            {showNav && (
-              <nav className="m-nav" aria-label="Navigasi undangan">
-                <a href="#mempelai">Mempelai</a>
-                <a href="#acara">Acara</a>
-                <a href="#galeri">Galeri</a>
-                <a href="#ucapan">Ucapan</a>
-              </nav>
-            )}
+            <nav
+              className={`m-nav ${showNav ? "m-nav-visible" : ""}`}
+              aria-label="Navigasi undangan"
+              aria-hidden={!showNav}
+            >
+              {(
+                [
+                  ["mempelai", "Mempelai"],
+                  ["acara", "Acara"],
+                  ["galeri", "Galeri"],
+                  ["ucapan", "Ucapan"],
+                ] as const
+              ).map(([id, label]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  tabIndex={showNav ? 0 : -1}
+                  className={activeSection === id ? "is-active" : undefined}
+                  aria-current={activeSection === id ? "location" : undefined}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
           </div>
         )}
       </main>
@@ -747,6 +809,7 @@ export function InvitationShell() {
       <dialog
         ref={lightbox}
         className="m-lightbox"
+        data-lenis-prevent
         aria-label="Galeri foto Saufynna dan Pipin"
         onCancel={() => setSelectedPhoto(null)}
         onClick={(event) => {
@@ -763,6 +826,8 @@ export function InvitationShell() {
         {selectedPhoto !== null && (
           <>
             <Image
+              key={selectedPhoto}
+              className="m-lightbox-img"
               src={config.gallery[selectedPhoto].src}
               alt={config.gallery[selectedPhoto].caption}
               width={1200}
