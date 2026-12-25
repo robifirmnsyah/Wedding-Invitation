@@ -399,17 +399,7 @@
 }
 .m-portrait-window img {
   object-fit: cover;
-  width: 210% !important;
-  max-width: none;
-  height: 135% !important;
-}
-.m-portrait-bride .m-portrait-window img {
-  left: -20% !important;
-  top: -10% !important;
-}
-.m-portrait-groom .m-portrait-window img {
-  left: -99% !important;
-  top: -33% !important;
+  object-position: center 20%;
 }
 .m-frame {
   object-fit: fill;

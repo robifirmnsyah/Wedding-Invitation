@@ -6,7 +6,7 @@
       "shortName": "Pipin",
       "parents": "Putra dari Bpk. Dedi Supriadi & Ibu Yunengsih",
       "instagram": "pipinmoore99",
-      "photo": "/assets/couple/photo-5.webp"
+      "photo": "/assets/couple/groom.webp"
     },
     "bride": {
       "name": "Saufynna Ruhadyah",
@@ -14,13 +14,13 @@
       "shortName": "Saufynna",
       "parents": "Putri dari Bpk. Yaya Cahyana & Ibu Awih Wiangsih",
       "instagram": "saufynnarh",
-      "photo": "/assets/couple/photo-5.webp"
+      "photo": "/assets/couple/bride.webp"
     }
   },
   "hero": {
     "tagline": "The Wedding Of",
     "dateLabel": "Selasa, 5 Januari 2027",
-    "photo": "/assets/couple/photo-5.webp"
+    "photo": "/assets/couple/prewed-01.webp"
   },
   "quote": {
     "ref": "QS. Ar-Rum: 21",
@@ -31,19 +31,19 @@
     {
       "title": "Awal Kisah",
       "date": "",
-      "photo": "/assets/couple/photo-1.webp",
+      "photo": "/assets/couple/prewed-09.webp",
       "story": "Pada mulanya, kami hanyalah dua insan asing yang berjalan di jalan kehidupan masing-masing. Hingga akhirnya, semesta dengan segala cara indahnya mempertemukan kami pada satu titik yang sama. Sebuah pertemuan sederhana yang ternyata menjadi awal dari kisah luar biasa."
     },
     {
       "title": "Tumbuh Bersama",
       "date": "",
-      "photo": "/assets/couple/photo-2.webp",
+      "photo": "/assets/couple/prewed-08.webp",
       "story": "Percakapan dan pertemuan sederhana perlahan tumbuh menjadi cerita yang semakin bermakna. Dari waktu ke waktu, kami menemukan rasa aman dan nyaman. Tanpa pernah direncanakan, rasa nyaman itu tumbuh menjadi cinta yang membawa kami pada kisah indah yang ingin terus kami jaga bersama."
     },
     {
       "title": "Janji Setia",
       "date": "16 Agustus 2026",
-      "photo": "/assets/couple/photo-4.webp",
+      "photo": "/assets/couple/prewed-02.webp",
       "story": "Barangkali, semesta memang memiliki caranya sendiri untuk mempertemukan dua hati, meski jarak 1.497 km sempat menjadi bagian dari perjalanan kami. Dengan memohon rida Allah SWT serta restu kedua orang tua dan keluarga, kami mantap melangkah ke jenjang yang lebih serius melalui prosesi lamaran pada Minggu, 16 Agustus 2026.\n\nKini, dengan keyakinan dan niat yang sama, kami sepakat untuk menyempurnakan separuh agama, mengikat janji suci, dan memulai perjalanan baru dalam satu ikatan pernikahan. Sebuah perjalanan panjang yang kami harapkan menjadi ibadah terindah, hingga akhir usia."
     }
   ],
@@ -72,28 +72,53 @@
   "countdownTarget": "2027-01-05T08:00:00+07:00",
   "gallery": [
     {
-      "src": "/assets/couple/photo-5.webp",
+      "src": "/assets/couple/prewed-01.webp",
       "caption": "Saufynna & Pipin — momen 1",
       "span": "tall"
     },
     {
-      "src": "/assets/couple/photo-3.webp",
+      "src": "/assets/couple/prewed-02.webp",
       "caption": "Saufynna & Pipin — momen 2",
       "span": "tall"
     },
     {
-      "src": "/assets/couple/photo-1.webp",
+      "src": "/assets/couple/prewed-03.webp",
       "caption": "Saufynna & Pipin — momen 3",
       "span": "tall"
     },
     {
-      "src": "/assets/couple/photo-4.webp",
+      "src": "/assets/couple/prewed-05.webp",
       "caption": "Saufynna & Pipin — momen 4",
-      "span": "wide"
+      "span": "tall"
     },
     {
-      "src": "/assets/couple/photo-2.webp",
+      "src": "/assets/couple/prewed-06.webp",
       "caption": "Saufynna & Pipin — momen 5",
+      "span": "tall"
+    },
+    {
+      "src": "/assets/couple/prewed-04.webp",
+      "caption": "Saufynna & Pipin — momen 6",
+      "span": "tall"
+    },
+    {
+      "src": "/assets/couple/prewed-07.webp",
+      "caption": "Saufynna & Pipin — momen 7",
+      "span": "tall"
+    },
+    {
+      "src": "/assets/couple/prewed-08.webp",
+      "caption": "Saufynna & Pipin — momen 8",
+      "span": "tall"
+    },
+    {
+      "src": "/assets/couple/prewed-09.webp",
+      "caption": "Saufynna & Pipin — momen 9",
+      "span": "tall"
+    },
+    {
+      "src": "/assets/couple/prewed-10.webp",
+      "caption": "Saufynna & Pipin — momen 10",
       "span": "tall"
     }
   ],

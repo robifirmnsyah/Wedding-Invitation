@@ -85,9 +85,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/couple/photo-5.webp",
+        url: "/assets/couple/og-cover.jpg",
         width: 1200,
-        height: 1600,
+        height: 630,
         alt: "Saufynna & Pipin",
       },
     ],

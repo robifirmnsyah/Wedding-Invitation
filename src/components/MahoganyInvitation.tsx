@@ -480,7 +480,8 @@ export function InvitationShell() {
                         src={config.couple.bride.photo}
                         alt={config.couple.bride.fullName}
                         fill
-                        sizes="250px"
+                        sizes="260px"
+                        quality={90}
                       />
                     </div>
                     <Image
@@ -517,7 +518,8 @@ export function InvitationShell() {
                         src={config.couple.groom.photo}
                         alt={config.couple.groom.fullName}
                         fill
-                        sizes="250px"
+                        sizes="260px"
+                        quality={90}
                       />
                     </div>
                     <Image
@@ -634,8 +636,8 @@ export function InvitationShell() {
               >
                 <figure>
                   <Image
-                    src="/assets/couple/photo-1.webp"
-                    alt="Saufynna dan Pipin di tepi laut"
+                    src="/assets/couple/prewed-08.webp"
+                    alt="Saufynna dan Pipin bergandengan tangan di taman"
                     width={300}
                     height={400}
                   />
@@ -643,8 +645,8 @@ export function InvitationShell() {
                 </figure>
                 <figure>
                   <Image
-                    src="/assets/couple/photo-3.webp"
-                    alt="Momen bersama Saufynna dan Pipin"
+                    src="/assets/couple/prewed-02.webp"
+                    alt="Saufynna dan Pipin memegang koran Save the Date"
                     width={300}
                     height={400}
                   />
@@ -688,7 +690,8 @@ export function InvitationShell() {
                       src={photo.src}
                       alt={photo.caption}
                       fill
-                      sizes="(min-width: 1024px) 250px, 50vw"
+                      sizes="(min-width: 1024px) 260px, 50vw"
+                      quality={85}
                     />
                     {photo.caption && (
                       <span className="m-gallery-caption">
@@ -763,8 +766,9 @@ export function InvitationShell() {
               src={config.gallery[selectedPhoto].src}
               alt={config.gallery[selectedPhoto].caption}
               width={1200}
-              height={1600}
+              height={1800}
               sizes="90vw"
+              quality={90}
             />
             {config.gallery[selectedPhoto].caption && (
               <p className="m-lightbox-caption">
