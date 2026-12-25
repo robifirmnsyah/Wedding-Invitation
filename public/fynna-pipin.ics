@@ -6,9 +6,10 @@ BEGIN:VEVENT
 UID:fynna-pipin-akad-20270105@wedding-invitation
 DTSTAMP:20261112T000000Z
 DTSTART:20270105T010000Z
+DTEND:20270105T030000Z
 SUMMARY:Akad Nikah Saufynna & Pipin
 LOCATION:Yang Garden\, Jl. Pandanwangi\, Cinunuk\, Cileunyi\, Bandung
-DESCRIPTION:Akad pukul 08.00 WIB sampai selesai.
+DESCRIPTION:Akad pukul 08.00 sampai 10.00 WIB.
 URL:https://maps.app.goo.gl/re6yev5SKJYj3fLL6
 END:VEVENT
 BEGIN:VEVENT
