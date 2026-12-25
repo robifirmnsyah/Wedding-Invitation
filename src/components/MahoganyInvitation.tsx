@@ -9,6 +9,7 @@ import {
   ClosingFleuron,
   ExternalRedirectIcon,
   FiligreeDivider,
+  InstagramIcon,
   MapPinIcon,
   ResepsiFloralIcon,
   StoryNodeIcon,
@@ -24,7 +25,7 @@ const art = "/assets/mahogany/";
 const primaryEvent = config.event.akad ?? config.event.resepsi;
 const googleCalendarParams = new URLSearchParams({
   action: "TEMPLATE",
-  text: `Pernikahan ${config.couple.bride.shortName} & ${config.couple.groom.shortName}`,
+  text: `The Wedding of ${config.couple.bride.shortName} & ${config.couple.groom.shortName}`,
   dates: "20270105T010000Z/20270105T070000Z",
   ctz: "Asia/Jakarta",
   location: primaryEvent
@@ -577,12 +578,14 @@ export function InvitationShell() {
                     <h3>{config.couple.bride.fullName}</h3>
                     <p>{config.couple.bride.parents}</p>
                     <a
-                      className="m-text-link"
+                      className="m-text-link m-social-link"
                       href={`https://www.instagram.com/${config.couple.bride.instagram}/`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      @{config.couple.bride.instagram} ↗
+                      <InstagramIcon />
+                      <span>@{config.couple.bride.instagram}</span>
+                      <ExternalRedirectIcon className="m-btn-redirect" size={12} />
                     </a>
                   </div>
                 </article>
@@ -615,12 +618,14 @@ export function InvitationShell() {
                     <h3>{config.couple.groom.fullName}</h3>
                     <p>{config.couple.groom.parents}</p>
                     <a
-                      className="m-text-link"
+                      className="m-text-link m-social-link"
                       href={`https://www.instagram.com/${config.couple.groom.instagram}/`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      @{config.couple.groom.instagram} ↗
+                      <InstagramIcon />
+                      <span>@{config.couple.groom.instagram}</span>
+                      <ExternalRedirectIcon className="m-btn-redirect" size={12} />
                     </a>
                   </div>
                 </article>
@@ -648,21 +653,16 @@ export function InvitationShell() {
                 </div>
               </div>
               <Countdown />
-              <div className="m-calendar-actions">
-                <a
-                  className="m-button m-button-icon"
-                  href={googleCalendarUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <CalendarPlusIcon />
-                  <span>Simpan ke kalender</span>
-                  <ExternalRedirectIcon className="m-btn-redirect" />
-                </a>
-                <a className="m-calendar-alt" href="/fynna-pipin.ics" download>
-                  Atau unduh untuk Apple Calendar (.ics)
-                </a>
-              </div>
+              <a
+                className="m-button m-button-icon"
+                href={googleCalendarUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <CalendarPlusIcon />
+                <span>Simpan ke kalender</span>
+                <ExternalRedirectIcon className="m-btn-redirect" />
+              </a>
             </Section>
             <Section
               id="acara"

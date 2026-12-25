@@ -249,12 +249,18 @@ export function MapPinIcon() {
   );
 }
 
-export function ExternalRedirectIcon({ className }: { className?: string }) {
+export function ExternalRedirectIcon({
+  className,
+  size = 14,
+}: {
+  className?: string;
+  size?: number;
+}) {
   return (
     <svg
       viewBox="0 0 20 20"
-      width={14}
-      height={14}
+      width={size}
+      height={size}
       fill="none"
       className={className}
       aria-hidden="true"
@@ -274,6 +280,31 @@ export function ExternalRedirectIcon({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+export function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width={14}
+      height={14}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="14"
+        height="14"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="14.2" cy="5.8" r="0.9" fill="currentColor" />
     </svg>
   );
 }
