@@ -58,39 +58,57 @@ const fullName2 = isTasyakur
   ? config.couple.bride.name
   : config.couple.groom.name;
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+const siteUrl = rawSiteUrl.startsWith("http")
+  ? rawSiteUrl
+  : `https://${rawSiteUrl}`;
+const normalizedSiteUrl = siteUrl.replace(/\/$/, "");
+
+const shareTitle = isTasyakur
+  ? `Tasyakur Menjelang Pernikahan ${person1} & ${person2}`
+  : `The Wedding of ${person1} & ${person2}`;
+const shareDescription = isTasyakur
+  ? `Tasyakur Menjelang Pernikahan ${fullName1} & ${fullName2}`
+  : "Selasa, 05 Januari 2027";
+const ogImagePath = "/assets/couple/og-cover.jpg?v=2";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : "http://localhost:3000"),
-  ),
-  title: isTasyakur
-    ? `${person1} & ${person2} — Tasyakur Menjelang Pernikahan`
-    : `${person1} & ${person2} — Wedding Invitation`,
-  description: isTasyakur
-    ? `Tasyakur Menjelang Pernikahan ${fullName1} & ${fullName2}`
-    : `Undangan pernikahan ${fullName1} & ${fullName2}`,
+  metadataBase: new URL(normalizedSiteUrl),
+  title: shareTitle,
+  description: shareDescription,
   icons: {
     icon: "/monogram.svg",
     apple: "/monogram.svg",
   },
   openGraph: {
-    title: isTasyakur
-      ? `${person1} & ${person2} — Tasyakur Menjelang Pernikahan`
-      : `${person1} & ${person2} — Wedding Invitation`,
-    description: isTasyakur
-      ? `Tasyakur Menjelang Pernikahan ${fullName1} & ${fullName2}`
-      : `Undangan pernikahan ${fullName1} & ${fullName2}`,
+    title: shareTitle,
+    description: shareDescription,
+    url: "/",
+    siteName: shareTitle,
+    locale: "id_ID",
     type: "website",
     images: [
       {
-        url: "/assets/couple/og-cover.jpg",
+        url: ogImagePath,
+        secureUrl: `${normalizedSiteUrl}${ogImagePath}`,
         width: 1200,
-        height: 630,
-        alt: "Saufynna & Pipin",
+        height: 900,
+        type: "image/jpeg",
+        alt: `${person1} & ${person2}`,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [ogImagePath],
   },
 };
 
