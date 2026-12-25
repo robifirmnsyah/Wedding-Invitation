@@ -192,3 +192,88 @@ export function ClosingFleuron() {
     </svg>
   );
 }
+
+export function CalendarPlusIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width={16}
+      height={16}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="2.5"
+        y="4.2"
+        width="15"
+        height="13.3"
+        rx="2.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M6.5 2.4V5.6M13.5 2.4V5.6M2.5 8.1H17.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 10.6V14.8M7.9 12.7H12.1"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function MapPinIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width={16}
+      height={16}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M10 17.5C10 17.5 15.5 12.6 15.5 8.3C15.5 5.26 13.04 2.8 10 2.8C6.96 2.8 4.5 5.26 4.5 8.3C4.5 12.6 10 17.5 10 17.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="10" cy="8.3" r="2.2" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function ExternalRedirectIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width={14}
+      height={14}
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M11 3.5H16.5V9M16.2 3.8L9.2 10.8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.5 12.2V14.5C14.5 15.6 13.6 16.5 12.5 16.5H5.5C4.4 16.5 3.5 15.6 3.5 14.5V7.5C3.5 6.4 4.4 5.5 5.5 5.5H7.8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

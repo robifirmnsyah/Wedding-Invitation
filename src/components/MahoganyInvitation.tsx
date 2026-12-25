@@ -5,8 +5,11 @@ import type { FormEvent, ReactNode, RefObject } from "react";
 import Image from "next/image";
 import {
   AkadRingsIcon,
+  CalendarPlusIcon,
   ClosingFleuron,
+  ExternalRedirectIcon,
   FiligreeDivider,
+  MapPinIcon,
   ResepsiFloralIcon,
   StoryNodeIcon,
 } from "@/components/decorative/MahoganyOrnaments";
@@ -18,6 +21,28 @@ import config from "@/lib/config";
 import type { Wish } from "@/lib/types";
 
 const art = "/assets/mahogany/";
+const primaryEvent = config.event.akad ?? config.event.resepsi;
+const googleCalendarParams = new URLSearchParams({
+  action: "TEMPLATE",
+  text: `Pernikahan ${config.couple.bride.shortName} & ${config.couple.groom.shortName}`,
+  dates: "20270105T010000Z/20270105T070000Z",
+  ctz: "Asia/Jakarta",
+  location: primaryEvent
+    ? `${primaryEvent.venue}, ${primaryEvent.address}`
+    : "",
+  details: [
+    ...(config.event.akad ? [`Akad Nikah: ${config.event.akad.time}`] : []),
+    ...(config.event.resepsi ? [`Resepsi: ${config.event.resepsi.time}`] : []),
+    ...(primaryEvent
+      ? [
+          `Lokasi: ${primaryEvent.venue}`,
+          primaryEvent.address,
+          `Google Maps: ${primaryEvent.mapsUrl}`,
+        ]
+      : []),
+  ].join("\n"),
+});
+const googleCalendarUrl = `https://calendar.google.com/calendar/render?${googleCalendarParams.toString()}`;
 function Floral({ side = "right" }: { side?: "left" | "right" }) {
   return (
     <Image
@@ -623,9 +648,21 @@ export function InvitationShell() {
                 </div>
               </div>
               <Countdown />
-              <a className="m-button" href="/fynna-pipin.ics" download>
-                Simpan ke kalender <span aria-hidden="true">↗</span>
-              </a>
+              <div className="m-calendar-actions">
+                <a
+                  className="m-button m-button-icon"
+                  href={googleCalendarUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <CalendarPlusIcon />
+                  <span>Simpan ke kalender</span>
+                  <ExternalRedirectIcon className="m-btn-redirect" />
+                </a>
+                <a className="m-calendar-alt" href="/fynna-pipin.ics" download>
+                  Atau unduh untuk Apple Calendar (.ics)
+                </a>
+              </div>
             </Section>
             <Section
               id="acara"
@@ -651,12 +688,14 @@ export function InvitationShell() {
                         <h4>{event.venue}</h4>
                         <p>{event.address}</p>
                         <a
-                          className="m-button"
+                          className="m-button m-button-icon"
                           href={event.mapsUrl}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Petunjuk lokasi <span aria-hidden="true">↗</span>
+                          <MapPinIcon />
+                          <span>Petunjuk lokasi</span>
+                          <ExternalRedirectIcon className="m-btn-redirect" />
                         </a>
                       </article>
                     ),
