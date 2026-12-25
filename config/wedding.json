@@ -20,7 +20,7 @@
   "hero": {
     "tagline": "The Wedding Of",
     "dateLabel": "Selasa, 5 Januari 2027",
-    "photo": "/assets/couple/prewed-01.webp"
+    "photo": "/assets/couple/prewed-03.webp"
   },
   "quote": {
     "ref": "QS. Ar-Rum: 21",
@@ -72,7 +72,7 @@
   "countdownTarget": "2027-01-05T08:00:00+07:00",
   "gallery": [
     {
-      "src": "/assets/couple/prewed-01.webp",
+      "src": "/assets/couple/prewed-03.webp",
       "caption": "Saufynna & Pipin — momen 1",
       "span": "tall"
     },
@@ -82,7 +82,7 @@
       "span": "tall"
     },
     {
-      "src": "/assets/couple/prewed-03.webp",
+      "src": "/assets/couple/prewed-01.webp",
       "caption": "Saufynna & Pipin — momen 3",
       "span": "tall"
     },
@@ -102,23 +102,13 @@
       "span": "tall"
     },
     {
-      "src": "/assets/couple/prewed-07.webp",
+      "src": "/assets/couple/prewed-09.webp",
       "caption": "Saufynna & Pipin — momen 7",
       "span": "tall"
     },
     {
       "src": "/assets/couple/prewed-08.webp",
       "caption": "Saufynna & Pipin — momen 8",
-      "span": "tall"
-    },
-    {
-      "src": "/assets/couple/prewed-09.webp",
-      "caption": "Saufynna & Pipin — momen 9",
-      "span": "tall"
-    },
-    {
-      "src": "/assets/couple/prewed-10.webp",
-      "caption": "Saufynna & Pipin — momen 10",
       "span": "tall"
     }
   ],

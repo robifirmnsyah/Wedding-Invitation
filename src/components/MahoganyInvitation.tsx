@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, FormEvent, ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import Image from "next/image";
 import {
   AkadRingsIcon,
@@ -15,13 +15,7 @@ import {
   GiftBoxIcon,
   InstagramIcon,
   MapPinIcon,
-  PauseIcon,
-  PlayIcon,
-  RepeatIcon,
   ResepsiFloralIcon,
-  ShuffleIcon,
-  SkipBackIcon,
-  SkipForwardIcon,
   StoryNodeIcon,
 } from "@/components/decorative/MahoganyOrnaments";
 import { useCountdown } from "@/hooks/useCountdown";
@@ -335,78 +329,6 @@ function Wishes({ name, code }: { name: string; code: string | null }) {
     </Section>
   );
 }
-function MusicPlayer({
-  playing,
-  currentTime,
-  duration,
-  onToggle,
-  onSeekBy,
-  onSeekTo,
-  error,
-}: {
-  playing: boolean;
-  currentTime: number;
-  duration: number;
-  onToggle: () => void;
-  onSeekBy: (delta: number) => void;
-  onSeekTo: (time: number) => void;
-  error: string;
-}) {
-  if (!config.music) return null;
-  const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
-  return (
-    <div className="m-player" role="region" aria-label="Pemutar musik undangan">
-      <p className="m-player-title">{config.musicTitle || "Our Song"}</p>
-      <input
-        type="range"
-        className="m-player-progress"
-        min={0}
-        max={duration > 0 ? duration : 100}
-        step={0.1}
-        value={duration > 0 ? Math.min(currentTime, duration) : 0}
-        onChange={(event) => onSeekTo(Number(event.target.value))}
-        style={{ "--progress": `${pct}%` } as CSSProperties}
-        aria-label="Posisi lagu"
-      />
-      <div className="m-player-controls">
-        <span className="m-player-deco" aria-hidden="true">
-          <ShuffleIcon />
-        </span>
-        <button
-          type="button"
-          className="m-player-skip"
-          onClick={() => onSeekBy(-10)}
-          aria-label="Mundur 10 detik"
-        >
-          <SkipBackIcon />
-        </button>
-        <button
-          type="button"
-          className="m-player-toggle"
-          onClick={onToggle}
-          aria-label={playing ? "Jeda musik" : "Putar musik"}
-          aria-pressed={playing}
-        >
-          {playing ? <PauseIcon /> : <PlayIcon />}
-        </button>
-        <button
-          type="button"
-          className="m-player-skip"
-          onClick={() => onSeekBy(10)}
-          aria-label="Maju 10 detik"
-        >
-          <SkipForwardIcon />
-        </button>
-        <span className="m-player-deco" aria-hidden="true">
-          <RepeatIcon />
-        </span>
-      </div>
-      <p className="m-player-note">
-        {error || "Click on the player to listen to our song"}
-      </p>
-    </div>
-  );
-}
 export function InvitationShell() {
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
   const guest = useGuestInfo();
@@ -414,8 +336,6 @@ export function InvitationShell() {
   const lightbox = useRef<HTMLDialogElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
   const [musicError, setMusicError] = useState("");
   const contentRef = useRef<HTMLDivElement>(null);
   const opened = phase === "open";
@@ -438,20 +358,6 @@ export function InvitationShell() {
     } else {
       audio.pause();
     }
-  }
-  function seekBy(delta: number) {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const cap = Number.isFinite(audio.duration) ? audio.duration : 0;
-    const next = Math.max(0, cap ? Math.min(cap, audio.currentTime + delta) : 0);
-    audio.currentTime = next;
-    setCurrentTime(next);
-  }
-  function seekTo(time: number) {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = time;
-    setCurrentTime(time);
   }
 
   useLenis(opened);
@@ -645,15 +551,6 @@ export function InvitationShell() {
               label="TWO HEARTS, ONE JOURNEY"
               title="Mempelai"
             >
-              <MusicPlayer
-                playing={playing}
-                currentTime={currentTime}
-                duration={duration}
-                onToggle={toggleMusic}
-                onSeekBy={seekBy}
-                onSeekTo={seekTo}
-                error={musicError}
-              />
               <p className="m-bismillah" lang="ar" dir="rtl">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </p>
@@ -990,15 +887,9 @@ export function InvitationShell() {
             ref={audioRef}
             src={config.music}
             loop
-            preload="metadata"
+            preload="none"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            onTimeUpdate={(event) =>
-              setCurrentTime(event.currentTarget.currentTime)
-            }
-            onLoadedMetadata={(event) =>
-              setDuration(event.currentTarget.duration || 0)
-            }
             onError={() => {
               setPlaying(false);
               setMusicError("Musik belum dapat diputar.");

@@ -76,7 +76,7 @@ const shareTitle = isTasyakur
 const shareDescription = isTasyakur
   ? `Tasyakur Menjelang Pernikahan ${fullName1} & ${fullName2}`
   : "Selasa, 05 Januari 2027";
-const ogImagePath = "/assets/couple/og-cover.jpg?v=2";
+const ogImagePath = "/assets/couple/og-cover.jpg?v=3";
 
 export const metadata: Metadata = {
   metadataBase: new URL(normalizedSiteUrl),

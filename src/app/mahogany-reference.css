@@ -923,7 +923,7 @@
   box-shadow: none;
 }
 .m-gallery {
-  grid-template-rows: 170px 170px 235px 170px 170px 235px;
+  grid-template-rows: 170px 170px 235px 170px 170px;
   grid-auto-rows: 220px;
 }
 .m-gallery button,
@@ -962,17 +962,9 @@
   grid-column: 1;
   grid-row: 5;
 }
-.m-gallery button:nth-child(9) {
-  grid-column: 1;
-  grid-row: 6;
-}
-.m-gallery button:nth-child(10) {
-  grid-column: 2;
-  grid-row: 6;
-}
 @media (max-width: 360px) {
   .m-gallery {
-    grid-template-rows: 145px 145px 200px 145px 145px 200px;
+    grid-template-rows: 145px 145px 200px 145px 145px;
     grid-auto-rows: 190px;
   }
 }
@@ -1519,122 +1511,6 @@
 .m-open .m-envelope-tassel {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
-}
-
-/* Inline aesthetic music player above Bismillah */
-.m-player {
-  max-width: 340px;
-  margin: 0 auto 38px;
-  padding: 15px 18px 14px;
-  background: rgba(24, 9, 14, 0.56);
-  border: 1px solid rgba(213, 183, 134, 0.28);
-  border-radius: 16px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  position: relative;
-  z-index: 2;
-}
-.m-player-title {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--m-ivory);
-  margin: 0 0 10px !important;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.m-player-progress {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    #d5b786 var(--progress, 0%),
-    rgba(245, 234, 214, 0.22) var(--progress, 0%)
-  );
-  cursor: pointer;
-  display: block;
-  margin-bottom: 14px;
-}
-.m-player-progress::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #f5ead6;
-  border: 1.5px solid #d5b786;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-.m-player-progress::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #f5ead6;
-  border: 1.5px solid #d5b786;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-.m-player-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-.m-player-deco {
-  display: inline-flex;
-  align-items: center;
-  color: rgba(225, 205, 185, 0.5);
-}
-.m-player-skip {
-  background: none;
-  border: 0;
-  color: #e1cdb9;
-  padding: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-.m-player-skip:hover {
-  color: #fff4e2;
-  transform: scale(1.08);
-}
-.m-player-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #d5b786;
-  background: #f5ead6;
-  color: #3b1620;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.2s ease;
-}
-.m-player-toggle:hover {
-  background: #fff8eb;
-  transform: scale(1.05);
-}
-.m-player-toggle:active {
-  transform: scale(0.95);
-}
-.m-player-note {
-  margin: 11px 0 0 !important;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 11px !important;
-  font-style: italic;
-  color: rgba(225, 205, 185, 0.82);
-  text-align: center;
 }
 
 /* Golden stardust & delicate butterfly accents */

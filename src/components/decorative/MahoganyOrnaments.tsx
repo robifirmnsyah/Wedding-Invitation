@@ -436,69 +436,6 @@ export function EnvelopeTasselIcon() {
   );
 }
 
-export function PlayIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={16} height={16} fill="currentColor" aria-hidden="true" focusable="false">
-      <path d="M6 4.2L16.2 10L6 15.8V4.2Z" />
-    </svg>
-  );
-}
-
-export function PauseIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={16} height={16} fill="currentColor" aria-hidden="true" focusable="false">
-      <rect x="5" y="4" width="3.5" height="12" rx="1" />
-      <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
-    </svg>
-  );
-}
-
-export function SkipBackIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={15} height={15} fill="currentColor" aria-hidden="true" focusable="false">
-      <rect x="4" y="4.5" width="2" height="11" rx="0.8" />
-      <path d="M15.5 4.8L7.5 10L15.5 15.2V4.8Z" />
-    </svg>
-  );
-}
-
-export function SkipForwardIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={15} height={15} fill="currentColor" aria-hidden="true" focusable="false">
-      <rect x="14" y="4.5" width="2" height="11" rx="0.8" />
-      <path d="M4.5 4.8L12.5 10L4.5 15.2V4.8Z" />
-    </svg>
-  );
-}
-
-export function ShuffleIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={14} height={14} fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M3 6H6.2L13.2 14H17M17 14L14.5 11.5M17 14L14.5 16.5M3 14H6.2L8.4 11.5M11.6 8.5L13.2 6H17M17 6L14.5 3.5M17 6L14.5 8.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function RepeatIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width={14} height={14} fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M14.5 3.5L17 6L14.5 8.5M3.5 9.5V8.5C3.5 7.1 4.6 6 6 6H17M5.5 16.5L3 14L5.5 11.5M16.5 10.5V11.5C16.5 12.9 15.4 14 14 14H3"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function CheckIcon() {
   return (
     <svg viewBox="0 0 16 16" width={13} height={13} fill="none" aria-hidden="true" focusable="false">

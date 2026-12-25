@@ -15,7 +15,7 @@ test('customer information and WIB dates match the supplied form',()=>{
 test('all customer photo and audio paths resolve to real assets',()=>{
  const assets=[c.hero.photo,c.couple.bride.photo,c.couple.groom.photo,'/assets/couple/og-cover.jpg',c.music,...c.loveStory.map(x=>x.photo),...c.gallery.map(x=>x.src)];
  for(const asset of assets) assert.ok(fs.statSync(path.join('public',asset)).size>1000,asset);
- assert.equal(c.gallery.length,10);
+ assert.equal(c.gallery.length,8);
  assert.ok(c.music.endsWith('.mp3'));
 });
 test('calendar encodes the correct UTC instants and reception end',()=>{
