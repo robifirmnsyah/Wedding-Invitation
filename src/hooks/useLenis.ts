@@ -17,7 +17,10 @@ export function useLenis(enabled: boolean) {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
       return;
     }
 

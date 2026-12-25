@@ -23,6 +23,7 @@ export function useInvitationMotion(
     if (!container) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const mm = gsap.matchMedia();
 
@@ -35,6 +36,7 @@ export function useInvitationMotion(
             y: 18,
             duration: 0.65,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
@@ -55,6 +57,7 @@ export function useInvitationMotion(
             duration: 0.65,
             stagger: 0.1,
             ease: "power2.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: "#mempelai",
@@ -82,6 +85,7 @@ export function useInvitationMotion(
               opacity: 0,
               duration: 0.75,
               ease: "power3.out",
+              force3D: true,
               clearProps: "transform,opacity",
             });
           }
@@ -93,6 +97,7 @@ export function useInvitationMotion(
                 opacity: 0,
                 duration: 0.65,
                 ease: "power3.out",
+                force3D: true,
                 clearProps: "transform,opacity",
               },
               "-=0.58",
@@ -107,6 +112,7 @@ export function useInvitationMotion(
             opacity: 0,
             duration: 0.55,
             ease: "power2.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: ampersand,
@@ -134,6 +140,7 @@ export function useInvitationMotion(
               opacity: 0,
               duration: 0.75,
               ease: "power3.out",
+              force3D: true,
               clearProps: "transform,opacity",
             });
           }
@@ -145,6 +152,7 @@ export function useInvitationMotion(
                 opacity: 0,
                 duration: 0.65,
                 ease: "power3.out",
+                force3D: true,
                 clearProps: "transform,opacity",
               },
               "-=0.58",
@@ -161,6 +169,7 @@ export function useInvitationMotion(
             opacity: 0,
             duration: 0.75,
             ease: "expo.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: dateDisplay,
@@ -178,6 +187,7 @@ export function useInvitationMotion(
             duration: 0.5,
             stagger: 0.06,
             ease: "power2.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: ".m-countdown",
@@ -196,6 +206,7 @@ export function useInvitationMotion(
               opacity: 0,
               duration: 0.65,
               ease: "power3.out",
+              force3D: true,
               clearProps: "transform,opacity",
               scrollTrigger: {
                 trigger: card,
@@ -221,67 +232,77 @@ export function useInvitationMotion(
           });
 
           if (fig1) {
-            tl.from(fig1, {
-              x: -26,
-              y: 18,
-              rotation: -13,
-              opacity: 0,
-              duration: 0.8,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            });
+            tl.fromTo(
+              fig1,
+              { x: -24, y: 16, rotation: -12, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                rotation: -6,
+                opacity: 1,
+                duration: 0.85,
+                ease: "power3.out",
+                force3D: true,
+              },
+            );
           }
           if (fig2) {
-            tl.from(
+            tl.fromTo(
               fig2,
+              { x: 24, y: 26, rotation: 12, opacity: 0 },
               {
-                x: 26,
-                y: 24,
-                rotation: 13,
-                opacity: 0,
-                duration: 0.8,
+                x: 0,
+                y: 10,
+                rotation: 6,
+                opacity: 1,
+                duration: 0.85,
                 ease: "power3.out",
-                clearProps: "transform,opacity",
+                force3D: true,
               },
-              "-=0.7",
+              "-=0.72",
             );
           }
           if (seal) {
             tl.fromTo(
               seal,
-              { opacity: 0, scale: 0.65, xPercent: -50 },
+              { opacity: 0, scale: 0.72, xPercent: -50 },
               {
                 opacity: 1,
                 scale: 1,
                 xPercent: -50,
-                duration: 0.5,
+                duration: 0.55,
                 ease: "power3.out",
-                clearProps: "transform,opacity",
+                force3D: true,
               },
-              "-=0.5",
+              "-=0.52",
             );
           }
         }
 
         gsap.utils.toArray<HTMLElement>(".m-timeline article").forEach((chapter) => {
-          gsap.from(chapter, {
-            y: 18,
-            opacity: 0,
-            duration: 0.55,
-            ease: "power2.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: chapter,
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            chapter,
+            { y: 16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              ease: "power3.out",
+              force3D: true,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: chapter,
+                start: "top 92%",
+                once: true,
+              },
             },
-          });
+          );
         });
 
-        // 6. Our Memories (#galeri): 10-photo masonry batch reveal
+        // 6. Our Memories (#galeri): masonry batch reveal
         const galleryButtons = gsap.utils.toArray<HTMLElement>(".m-gallery button");
         if (galleryButtons.length) {
-          gsap.set(galleryButtons, { opacity: 0, y: 22, scale: 0.97 });
+          gsap.set(galleryButtons, { opacity: 0, y: 22, scale: 0.97, force3D: true });
           ScrollTrigger.batch(galleryButtons, {
             start: "top 92%",
             once: true,
@@ -293,6 +314,7 @@ export function useInvitationMotion(
                 duration: 0.6,
                 stagger: 0.06,
                 ease: "power3.out",
+                force3D: true,
                 overwrite: "auto",
                 clearProps: "transform,opacity",
               }),
@@ -304,6 +326,7 @@ export function useInvitationMotion(
                 duration: 0.5,
                 stagger: 0.05,
                 ease: "power2.out",
+                force3D: true,
                 overwrite: "auto",
                 clearProps: "transform,opacity",
               }),
@@ -319,6 +342,7 @@ export function useInvitationMotion(
             opacity: 0,
             duration: 0.75,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: closingCard,
@@ -333,15 +357,16 @@ export function useInvitationMotion(
           const section = floral.closest("section") || floral;
           gsap.fromTo(
             floral,
-            { yPercent: -8 },
+            { yPercent: -6 },
             {
-              yPercent: 10,
+              yPercent: 6,
               ease: "none",
+              force3D: true,
               scrollTrigger: {
                 trigger: section,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.8,
+                scrub: 1.2,
               },
             },
           );
