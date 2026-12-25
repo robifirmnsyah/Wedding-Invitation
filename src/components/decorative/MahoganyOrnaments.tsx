@@ -1,0 +1,194 @@
+export function FiligreeDivider() {
+  return (
+    <svg
+      viewBox="0 0 160 18"
+      width={148}
+      height={18}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M4 9H58M102 9H156"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeOpacity="0.55"
+      />
+      <path
+        d="M58 9C63 9 65 4 70 4C73.5 4 75.5 7 77 9C75.5 11 73.5 14 70 14C65 14 63 9 58 9Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M102 9C97 9 95 4 90 4C86.5 4 84.5 7 83 9C84.5 11 86.5 14 90 14C95 14 97 9 102 9Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M80 2.5L82.4 9L80 15.5L77.6 9L80 2.5Z"
+        fill="currentColor"
+      />
+      <circle cx="51" cy="9" r="1.2" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="109" cy="9" r="1.2" fill="currentColor" fillOpacity="0.7" />
+    </svg>
+  );
+}
+
+export function AkadRingsIcon() {
+  return (
+    <svg
+      viewBox="0 0 48 32"
+      width={44}
+      height={30}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="19"
+        cy="18"
+        r="8.5"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="29"
+        cy="18"
+        r="8.5"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M24 3L25.8 6.8L29.6 8.6L25.8 10.4L24 14.2L22.2 10.4L18.4 8.6L22.2 6.8L24 3Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.2"
+      />
+      <circle cx="11" cy="9" r="1" fill="currentColor" fillOpacity="0.55" />
+      <circle cx="37" cy="9" r="1" fill="currentColor" fillOpacity="0.55" />
+    </svg>
+  );
+}
+
+export function ResepsiFloralIcon() {
+  return (
+    <svg
+      viewBox="0 0 48 32"
+      width={44}
+      height={30}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M24 26C24 19 20 12 24 6C28 12 24 19 24 26Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 26C19 22 14 17 15 11C19 13 22 18 24 26Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 26C29 22 34 17 33 11C29 13 26 18 24 26Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 26C17 25.5 11 23 8 18C13 18 18 20.5 24 26Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 26C31 25.5 37 23 40 18C35 18 30 20.5 24 26Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <circle cx="19" cy="7.5" r="1" fill="currentColor" fillOpacity="0.6" />
+      <circle cx="29" cy="7.5" r="1" fill="currentColor" fillOpacity="0.6" />
+    </svg>
+  );
+}
+
+export function StoryNodeIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width={13}
+      height={13}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M8 13.8C8 13.8 2.2 9.9 2.2 5.9C2.2 3.9 3.8 2.4 5.6 2.4C6.8 2.4 7.6 3.1 8 3.9C8.4 3.1 9.2 2.4 10.4 2.4C12.2 2.4 13.8 3.9 13.8 5.9C13.8 9.9 8 13.8 8 13.8Z"
+        fill="currentColor"
+        fillOpacity="0.88"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ClosingFleuron() {
+  return (
+    <svg
+      viewBox="0 0 120 34"
+      width={100}
+      height={28}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M60 28C60 20 55.5 13 60 6C64.5 13 60 20 60 28Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path
+        d="M60 24C52 24 44 18 39 11C35.5 6.2 28.5 7 26.5 12C24.8 16.2 28.5 20.5 33 19.5C36.5 18.7 37.5 15 35.2 13"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M60 24C68 24 76 18 81 11C84.5 6.2 91.5 7 93.5 12C95.2 16.2 91.5 20.5 87 19.5C83.5 18.7 82.5 15 84.8 13"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 24H46M74 24H108"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeOpacity="0.45"
+      />
+      <path
+        d="M60 28L62.2 31L60 33L57.8 31L60 28Z"
+        fill="currentColor"
+        fillOpacity="0.85"
+      />
+      <circle cx="19" cy="18" r="1.2" fill="currentColor" fillOpacity="0.65" />
+      <circle cx="101" cy="18" r="1.2" fill="currentColor" fillOpacity="0.65" />
+    </svg>
+  );
+}

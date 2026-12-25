@@ -3,6 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode, RefObject } from "react";
 import Image from "next/image";
+import {
+  AkadRingsIcon,
+  ClosingFleuron,
+  FiligreeDivider,
+  ResepsiFloralIcon,
+  StoryNodeIcon,
+} from "@/components/decorative/MahoganyOrnaments";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useGuestInfo } from "@/hooks/useGuestName";
 import { useInvitationMotion } from "@/hooks/useInvitationMotion";
@@ -43,7 +50,7 @@ function Section({
         <span className="m-eyebrow">{label}</span>
         <h2>{title}</h2>
         <span className="m-divider" aria-hidden="true">
-          ✦
+          <FiligreeDivider />
         </span>
       </div>
       {children}
@@ -418,7 +425,9 @@ export function InvitationShell() {
           <p className="m-desktop-names">
             Saufynna <i>&</i> Pipin
           </p>
-          <span className="m-divider">✦</span>
+          <span className="m-divider" aria-hidden="true">
+            <FiligreeDivider />
+          </span>
           <p>05 JANUARI 2027 · YANG GARDEN</p>
           <span className="m-desktop-note">
             A love to cherish. A lifetime to share.
@@ -630,7 +639,11 @@ export function InvitationShell() {
                     event && (
                       <article key={event.title}>
                         <span className="m-event-icon" aria-hidden="true">
-                          ✧
+                          {event.title.toLowerCase().includes("akad") ? (
+                            <AkadRingsIcon />
+                          ) : (
+                            <ResepsiFloralIcon />
+                          )}
                         </span>
                         <h3>{event.title}</h3>
                         <p>{event.dateLabel}</p>
@@ -704,7 +717,7 @@ export function InvitationShell() {
                 {config.loveStory.map((story) => (
                   <article key={story.title}>
                     <span className="m-story-number" aria-hidden="true">
-                      ♥
+                      <StoryNodeIcon />
                     </span>
                     <h3>{story.title}</h3>
                     {story.date && (
@@ -754,10 +767,10 @@ export function InvitationShell() {
               <span className="m-eyebrow">WITH LOVE & GRATITUDE</span>
               <div className="m-closing-card">
                 <div className="m-closing-ornament" aria-hidden="true">
-                  ❦
+                  <ClosingFleuron />
                 </div>
                 <span className="m-divider" aria-hidden="true">
-                  ✦
+                  <FiligreeDivider />
                 </span>
                 <p>{config.closing.message}</p>
                 <p>Terima kasih atas segala doa, cinta, dan kehadiran Anda.</p>

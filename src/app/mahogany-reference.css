@@ -1424,3 +1424,40 @@
 .m-lightbox-img {
   animation: m-photo-fade 0.26s ease-out;
 }
+
+/* Bespoke gold SVG filigree ornaments */
+.m-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 156px;
+  height: 18px;
+  margin: 18px auto;
+}
+.m-divider::before,
+.m-divider::after {
+  display: none;
+}
+#tanggal .m-divider {
+  display: none;
+}
+.m-events .m-event-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #96703e;
+  margin-bottom: 6px;
+}
+.m-story-number {
+  display: grid;
+  place-items: center;
+  top: 7px;
+  height: 18px;
+}
+.m-closing-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d5b786;
+  margin-bottom: 4px;
+}
