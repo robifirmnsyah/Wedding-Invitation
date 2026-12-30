@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { addWish, getWishes } from "@/lib/wishesStore";
+import { syncRsvpFromWish } from "@/lib/google-sheets";
 import type { Wish } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
     name?: string;
     message?: string;
     attendance?: string;
+    code?: string;
     verified?: boolean;
   };
   try {
@@ -33,6 +35,7 @@ export async function POST(req: Request) {
   const name = (typeof body.name === "string" ? body.name : "").trim();
   const message = (typeof body.message === "string" ? body.message : "").trim();
   const attendance = (body.attendance ?? "") as Wish["attendance"];
+  const code = typeof body.code === "string" ? body.code.trim() : null;
 
   if (!name || !message) {
     return NextResponse.json(
@@ -49,7 +52,18 @@ export async function POST(req: Request) {
 
   try {
     const wish = await addWish({ name, message, attendance, verified: false });
-    return NextResponse.json({ wish }, { status: 201 });
+    let rsvpSynced = false;
+    try {
+      rsvpSynced = await syncRsvpFromWish({
+        code,
+        name,
+        attendance,
+        message,
+      });
+    } catch (err) {
+      console.error("RSVP sync from wish failed:", err);
+    }
+    return NextResponse.json({ wish, rsvpSynced }, { status: 201 });
   } catch {
     return NextResponse.json(
       { error: "Ucapan belum tersimpan. Silakan coba lagi nanti." },

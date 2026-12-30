@@ -343,6 +343,10 @@ export async function updateGuest(id: string, changes: Partial<Pick<SheetGuest, 
   return updated;
 }
 
+function normalizeGuestName(name: string) {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
 export async function updateRsvp(code: string, rsvpStatus: string, wishMessage: string) {
   if (!VALID_RSVP.has(rsvpStatus)) throw new Error("Status kehadiran tidak valid.");
   const guest = await findGuestByCode(code);
@@ -350,6 +354,141 @@ export async function updateRsvp(code: string, rsvpStatus: string, wishMessage: 
   const updated = { ...guest, rsvp_status: rsvpStatus, wish_message: wishMessage.trim().slice(0, 500), updated_at: new Date().toISOString() };
   await updateValues(GUESTS_SHEET, `A${guest.row}:K${guest.row}`, toGuestRow(updated));
   return updated;
+}
+
+export async function syncRsvpFromWish(input: {
+  code?: string | null;
+  name: string;
+  attendance: string;
+  message: string;
+}): Promise<boolean> {
+  if (!VALID_RSVP.has(input.attendance)) return false;
+  const guests = await listGuests();
+  let target: SheetGuest | undefined;
+
+  const cleanCode = (input.code ?? "").trim().toUpperCase();
+  if (cleanCode.length === 5) {
+    target = guests.find((guest) => guest.unique_code === cleanCode);
+  }
+
+  if (!target) {
+    const normalized = normalizeGuestName(input.name);
+    if (normalized) {
+      const matches = guests.filter(
+        (guest) => normalizeGuestName(guest.name) === normalized,
+      );
+      if (matches.length === 1) {
+        target = matches[0];
+      }
+    }
+  }
+
+  if (!target) return false;
+
+  const updated: SheetGuest = {
+    ...target,
+    rsvp_status: input.attendance,
+    wish_message: input.message.trim().slice(0, 500),
+    updated_at: new Date().toISOString(),
+  };
+  await updateValues(GUESTS_SHEET, `A${target.row}:K${target.row}`, toGuestRow(updated));
+  return true;
+}
+
+export async function syncExistingWishesToRsvp() {
+  await ensureSheetsInitialized();
+  const [guests, wishes] = await Promise.all([listGuests(), listPublicWishes()]);
+
+  // Group guests by normalized name to avoid updating ambiguous duplicate names
+  const guestsByName = new Map<string, SheetGuest[]>();
+  for (const guest of guests) {
+    const key = normalizeGuestName(guest.name);
+    if (!key) continue;
+    const bucket = guestsByName.get(key) ?? [];
+    bucket.push(guest);
+    guestsByName.set(key, bucket);
+  }
+
+  // Sort wishes oldest -> newest so the latest wish wins for the same guest
+  const sortedWishes = [...wishes].sort((a, b) => {
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    if (timeA !== timeB && !isNaN(timeA) && !isNaN(timeB)) return timeA - timeB;
+    return a.row - b.row;
+  });
+
+  const latestWishByGuestRow = new Map<
+    number,
+    { guest: SheetGuest; attendance: string; message: string; createdAt: string }
+  >();
+  let unmatched = 0;
+  let ambiguous = 0;
+
+  for (const wish of sortedWishes) {
+    if (!VALID_RSVP.has(wish.attendance)) continue;
+    const key = normalizeGuestName(wish.name);
+    const matches = key ? (guestsByName.get(key) ?? []) : [];
+    if (matches.length === 0) {
+      unmatched += 1;
+      continue;
+    }
+    if (matches.length > 1) {
+      ambiguous += 1;
+      continue;
+    }
+    const guest = matches[0];
+    latestWishByGuestRow.set(guest.row, {
+      guest,
+      attendance: wish.attendance,
+      message: wish.message,
+      createdAt: wish.createdAt,
+    });
+  }
+
+  const now = new Date().toISOString();
+  const updates: sheets_v4.Schema$ValueRange[] = [];
+  const syncedNames: string[] = [];
+  let alreadySynced = 0;
+
+  for (const entry of latestWishByGuestRow.values()) {
+    const { guest, attendance, message } = entry;
+    const nextWish = message.trim().slice(0, 500);
+    // Only backfill guests who are still pending or missing their wish message
+    if (guest.rsvp_status !== "pending" && guest.wish_message) {
+      alreadySynced += 1;
+      continue;
+    }
+    const nextStatus = guest.rsvp_status === "pending" ? attendance : guest.rsvp_status;
+    const nextMessage = guest.wish_message ? guest.wish_message : nextWish;
+    updates.push({
+      range: `'${GUESTS_SHEET}'!H${guest.row}:K${guest.row}`,
+      values: [[nextStatus, nextMessage, guest.created_at, now]],
+    });
+    syncedNames.push(guest.name);
+  }
+
+  if (updates.length > 0) {
+    try {
+      await getSheets().spreadsheets.values.batchUpdate({
+        spreadsheetId: getSpreadsheetId(),
+        requestBody: {
+          valueInputOption: "RAW",
+          data: updates,
+        },
+      });
+    } catch (err) {
+      handleSheetError(err, GUESTS_SHEET);
+    }
+  }
+
+  return {
+    totalWishes: wishes.length,
+    synced: updates.length,
+    alreadySynced,
+    unmatched,
+    ambiguous,
+    syncedNames,
+  };
 }
 
 export async function clearGuest(id: string) {

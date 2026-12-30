@@ -255,7 +255,7 @@ function GuestsContent() {
 
   const invitationLinkFor = (guest: Guest) => {
     const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
-    return `${baseUrl}/?to=${encodeURIComponent(guest.name)}`;
+    return `${baseUrl}/?to=${encodeURIComponent(guest.name)}&id=${encodeURIComponent(guest.unique_code)}`;
   };
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -415,9 +415,7 @@ function GuestsContent() {
   };
 
   const copyInvitationLink = (guest: Guest) => {
-    const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
-    const link = `${baseUrl}/?to=${encodeURIComponent(guest.name)}`;
-    navigator.clipboard?.writeText(link);
+    navigator.clipboard?.writeText(invitationLinkFor(guest));
   };
 
   return (

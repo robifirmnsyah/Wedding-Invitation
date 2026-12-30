@@ -201,13 +201,18 @@ function Wishes({ name, code }: { name: string; code: string | null }) {
           name: data.get("name"),
           message: data.get("message"),
           attendance: data.get("attendance"),
+          ...(code ? { code } : {}),
         }),
       });
       if (!response.ok)
         throw new Error("Ucapan belum tersimpan. Silakan coba lagi nanti.");
       const result = await response.json();
       setWishes((previous) => [result.wish, ...previous]);
-      setStatus("Terima kasih, ucapan Anda sudah tersimpan.");
+      setStatus(
+        result.rsvpSynced
+          ? "Terima kasih, ucapan dan konfirmasi kehadiran Anda sudah tersimpan."
+          : "Terima kasih, ucapan Anda sudah tersimpan.",
+      );
       form.reset();
     } catch (error) {
       setStatus(
